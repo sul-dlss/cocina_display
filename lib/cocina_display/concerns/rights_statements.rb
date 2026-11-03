@@ -27,6 +27,13 @@ module CocinaDisplay
           label: I18n.t("cocina_display.field_label.license"))
       end
 
+      # Display data for access restrictions.
+      # @return [Array<CocinaDisplay::DisplayData>]
+      def access_restriction_display_data
+        CocinaDisplay::DisplayData.from_strings([access_restriction],
+          label: I18n.t("cocina_display.field_label.access_restriction"))
+      end
+
       # Copyright statement from Cocina access metadata.
       # @return [String, nil]
       def copyright
@@ -37,6 +44,12 @@ module CocinaDisplay
       # @return [String, nil]
       def use_and_reproduction
         cocina.dig("access", "useAndReproductionStatement")
+      end
+
+      # Restriction on access from Cocina access metadata.
+      # @return [String, nil]
+      def access_restriction
+        cocina_doc.dig("access", "restrictionOnAccess")
       end
 
       # Description of the license
