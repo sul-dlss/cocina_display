@@ -47,7 +47,7 @@ module CocinaDisplay
       private
 
       # The Purl URL to combine with other access metadata
-      # @return [Array<DescriptiveValue>]
+      # @return [Array<LabelledValue>]
       def purls
         return [] unless purl_url.present?
 

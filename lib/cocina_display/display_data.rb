@@ -21,7 +21,7 @@ module CocinaDisplay
       # @param label [String]
       # @return [Array<DisplayData>]
       def from_cocina(cocina, label: nil)
-        from_objects(descriptive_values_from_cocina(cocina, label: label))
+        from_objects(labelled_values_from_cocina(cocina, label: label))
       end
 
       # Create display data from string values.
@@ -29,16 +29,16 @@ module CocinaDisplay
       # @param label [String] The label for the display data
       # @return [Array<DisplayData>] The display data
       def from_strings(values, label: nil)
-        from_objects(descriptive_values_from_strings(values, label: label))
+        from_objects(labelled_values_from_strings(values, label: label))
       end
 
-      # Create an array containing a descriptive object from string values.
+      # Create an array containing a labelled value from string values.
       # Can be used to combine a string derived value with other metadata objects.
       # @param strings [Array<String>] The string values to display
       # @param label [String] The label for the display data
-      # @return [Array<DescriptiveValue>] The descriptive values
-      def descriptive_values_from_strings(strings, label: nil)
-        strings.map { |string| DescriptiveValue.new(label: label, value: string) }
+      # @return [Array<LabelledValue>] The descriptive values
+      def labelled_values_from_strings(strings, label: nil)
+        strings.map { |string| LabelledValue.new(label: label, value: string) }
       end
 
       # Take one or several DisplayData and merge into a single hash.
@@ -51,19 +51,19 @@ module CocinaDisplay
 
       private
 
-      # Wrap Cocina nodes into {DescriptiveValue} so they are labelled.
+      # Wrap Cocina nodes into {LabelledValue} so they are labelled.
       # Uses +displayLabel+ from the node if present, otherwise uses the provided label.
       # @param cocina [Array<Hash>]
       # @param label [String]
-      # @return [Array<DescriptiveValue>]
-      def descriptive_values_from_cocina(cocina, label: nil)
-        cocina.map { |node| DescriptiveValue.new(label: node["displayLabel"] || label, value: node["value"]) }
+      # @return [Array<LabelledValue>]
+      def labelled_values_from_cocina(cocina, label: nil)
+        cocina.map { |node| LabelledValue.new(label: node["displayLabel"] || label, value: node["value"]) }
       end
 
-      # Wrapper to make Cocina descriptive values respond to #to_s and #label.
+      # Wrapper to make Cocina values respond to #to_s and #label.
       # @attr [String] label
       # @attr [String] value
-      DescriptiveValue = Data.define(:label, :value) do
+      LabelledValue = Data.define(:label, :value) do
         def to_s
           value
         end
