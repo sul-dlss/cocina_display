@@ -117,11 +117,11 @@ module CocinaDisplay
 
       # The class to use for parallel values. Override in including classes.
       # @return [Class]
-      # :nocov: start
+      # simplecov:disable
       def parallel_value_class
         ParallelValue
       end
-      # :nocov: stop
+      # simplecov:enable
     end
   end
 end
