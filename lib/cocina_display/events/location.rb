@@ -7,7 +7,7 @@ module CocinaDisplay
 
       # Common display methods reference the main location value. For parallel
       # values, see #translated_value and #transliterated_value.
-      delegate :to_s, :unencoded_value?, :country_name, to: :main_value
+      delegate :to_s, to: :main_value
 
       # A hash mapping MARC country codes to their names.
       # @return [Hash{String => String}]
