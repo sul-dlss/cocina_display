@@ -9,11 +9,10 @@ require "webmock/rspec"
 
 # Ignore coverage if running a single file; otherwise turn it on
 if RSpec.configuration.files_to_run.count > 1
-  SimpleCov.start do
-    add_filter "/spec/"
-    add_filter "lib/cocina_display.rb"
+  SimpleCov::RSpec.start(list_uncovered: :line) do
+    skip "/spec/"
+    skip "lib/cocina_display.rb"
   end
-  SimpleCov::RSpec.start(list_uncovered_lines: true)
 end
 
 # Disable external HTTP requests; tests should stub them out
