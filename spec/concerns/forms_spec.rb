@@ -17,6 +17,23 @@ RSpec.describe CocinaDisplay::CocinaRecord do
   end
   let(:record) { described_class.from_json(cocina_json) }
 
+  describe "#resource_type_values" do
+    subject { record.resource_type_values }
+
+    let(:forms) do
+      [
+        {"value" => "Still image", "type" => "resource type"},
+        {"value" => "Text", "type" => "resource type"},
+        {"value" => "text", "type" => "resource type"},
+        {"value" => "Photographs", "type" => "genre"}
+      ]
+    end
+
+    it "returns unique display values in record order" do
+      is_expected.to eq(["still image", "text"])
+    end
+  end
+
   describe "#searchworks_resource_types" do
     subject { record.searchworks_resource_types }
 
