@@ -87,6 +87,13 @@ module CocinaDisplay
         path("$.access.location").first
       end
 
+      # Human-readable name of the location in {location_rights}.
+      # @return [String, nil] nil if there is no location or the code is unknown
+      # @example "Special Collections reading room"
+      def location_label
+        Utils.location_label(location_rights) if location_rights
+      end
+
       # Is the object viewable in some capacity?
       # @return [Boolean]
       def viewable?
@@ -194,6 +201,19 @@ module CocinaDisplay
       # @return [Boolean]
       def citation_only_access?
         view_rights == "citation-only"
+      end
+
+      # The date the object's embargo is lifted, if it has one.
+      # @return [Date, nil]
+      def embargo_release_date
+        release_date = path("$.access.embargo.releaseDate").first
+        Date.parse(release_date) if release_date
+      end
+
+      # Is the object under an embargo that has not yet been lifted?
+      # @return [Boolean]
+      def embargoed?
+        embargo_release_date.present? && embargo_release_date.future?
       end
 
       private

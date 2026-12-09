@@ -3,6 +3,15 @@ require "active_support/core_ext/object/blank"
 module CocinaDisplay
   # Helper methods for string formatting, etc.
   module Utils
+    # Human-readable name of a location used in access rights.
+    # @param code [String] location code, like "spec"
+    # @return [String, nil] nil if the code is unknown
+    # @example
+    #  CocinaDisplay::Utils.location_label("spec") #=> "Special Collections reading room"
+    def self.location_label(code)
+      I18n.t(code, scope: "cocina_display.location", default: nil)
+    end
+
     # Join non-empty values into a string using provided delimiter.
     # If values already end in delimiter (ignoring whitespace), join with a space instead.
     # @param values [Array<String>] The values to compact and join

@@ -95,6 +95,12 @@ module CocinaDisplay
         ERB::Util.url_encode(file_id.delete_suffix(".jp2")) if jp2_image?
       end
 
+      # Access rights for this file, and the decisions they lead to for a requester.
+      # @return [CocinaDisplay::Structural::FileAccess]
+      def access
+        @access ||= FileAccess.new(cocina["access"])
+      end
+
       # Generate a download URL for this file from stacks.
       # @return [String]
       def download_url

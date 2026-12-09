@@ -4,6 +4,17 @@ RSpec.describe CocinaDisplay::Structural::File do
   subject { described_class.new(cocina, druid:) }
   let(:druid) { "bc798xr9549" }
 
+  describe "#access" do
+    let(:cocina) do
+      {"filename" => "image.jp2", "access" => {"view" => "world", "download" => "stanford"}}
+    end
+
+    it "returns the file's access rights" do
+      expect(subject.access).to be_a(CocinaDisplay::Structural::FileAccess)
+        .and(have_attributes(view: "world", download: "stanford"))
+    end
+  end
+
   describe "#download_url" do
     context "when file has a space" do
       let(:cocina) do
