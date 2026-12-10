@@ -4,16 +4,16 @@ require "spec_helper"
 
 RSpec.describe CocinaDisplay::RelatedResource do
   describe "titles" do
-    subject { described_class.new(cocina_doc).short_title }
+    subject { described_class.new(cocina).short_title }
 
     context "when there is no title" do
-      let(:cocina_doc) { {} }
+      let(:cocina) { {} }
 
       it { is_expected.to be_nil }
     end
 
     context "when there is a title" do
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "title" => [{"value" => "the title"}]
         }
@@ -25,11 +25,11 @@ RSpec.describe CocinaDisplay::RelatedResource do
 
   describe "access" do
     [:purl_url, :oembed_url, :download_url, :iiif_manifest_url].each do |method|
-      subject { described_class.new(cocina_doc).send(method) }
+      subject { described_class.new(cocina).send(method) }
 
       describe "##{method}" do
         context "when there is no purl url" do
-          let(:cocina_doc) do
+          let(:cocina) do
             {
               "title" => [{"value" => "the title"}]
             }
@@ -41,7 +41,7 @@ RSpec.describe CocinaDisplay::RelatedResource do
     end
 
     context "when there is a purl url" do
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "title" => [{"value" => "the title"}],
           "purl" => "https://purl.stanford.edu/xx111yy2223"
@@ -49,34 +49,34 @@ RSpec.describe CocinaDisplay::RelatedResource do
       end
 
       describe "#purl_url" do
-        subject { described_class.new(cocina_doc).purl_url }
+        subject { described_class.new(cocina).purl_url }
 
         it { is_expected.to eq "https://purl.stanford.edu/xx111yy2223" }
       end
 
       describe "#oembed_url" do
-        subject { described_class.new(cocina_doc).oembed_url }
+        subject { described_class.new(cocina).oembed_url }
 
         it { is_expected.to eq "https://purl.stanford.edu/embed.json?url=https%3A%2F%2Fpurl.stanford.edu%2Fxx111yy2223" }
       end
 
       describe "#download_url" do
-        subject { described_class.new(cocina_doc).download_url }
+        subject { described_class.new(cocina).download_url }
 
         it { is_expected.to be_nil }
       end
 
       describe "#iiif_manifest_url" do
-        subject { described_class.new(cocina_doc).iiif_manifest_url }
+        subject { described_class.new(cocina).iiif_manifest_url }
 
         it { is_expected.to eq "https://purl.stanford.edu/xx111yy2223/iiif3/manifest" }
       end
     end
 
     context "when the related resource is part of a collection" do
-      subject { described_class.new(cocina_doc) }
+      subject { described_class.new(cocina) }
 
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "type" => "part of",
           "title" => [{"value" => "the collection title"}]
@@ -88,7 +88,7 @@ RSpec.describe CocinaDisplay::RelatedResource do
   end
 
   describe "link construction" do
-    subject(:related_resource) { described_class.new(cocina_doc) }
+    subject(:related_resource) { described_class.new(cocina) }
 
     let(:link_data) do
       {title: related_resource.to_s, url: related_resource.url}
@@ -96,7 +96,7 @@ RSpec.describe CocinaDisplay::RelatedResource do
 
     context "with a finding aid access link with title" do
       # from druid:gx074xz5520
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "title" => [{"value" => "Finding aid"}],
           "access" => {
@@ -118,7 +118,7 @@ RSpec.describe CocinaDisplay::RelatedResource do
 
     context "with a purl link with no title" do
       # from druid:rp193xx6845
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "purl" => "https://purl.stanford.edu/rp193xx6845"
         }
@@ -133,11 +133,11 @@ RSpec.describe CocinaDisplay::RelatedResource do
   end
 
   describe "#display_data" do
-    subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).display_data) }
+    subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).display_data) }
 
     context "with title, contributor, and notes using display labels" do
       # taken from druid:hp566jq8781
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "type" => "has part",
           "title" => [
@@ -187,7 +187,7 @@ RSpec.describe CocinaDisplay::RelatedResource do
 
     context "with a title and URL" do
       # from druid:rr259ws3364
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "type" => "related to",
           "displayLabel" => "Related Resource",

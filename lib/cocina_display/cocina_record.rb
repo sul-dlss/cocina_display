@@ -2,7 +2,7 @@
 
 module CocinaDisplay
   # Public Cocina metadata for an SDR object, as fetched from PURL.
-  class CocinaRecord < JsonBackedRecord
+  class CocinaRecord < Record
     include CocinaDisplay::Concerns::Accesses
     include CocinaDisplay::Concerns::Rights
     include CocinaDisplay::Concerns::RightsStatements
@@ -35,14 +35,14 @@ module CocinaDisplay
     # @note This is for the metadata itself, not the object.
     # @return [Time]
     def created_time
-      Time.parse(cocina_doc["created"])
+      Time.parse(cocina["created"])
     end
 
     # Timestamp when the Cocina was last modified.
     # @note This is for the metadata itself, not the object.
     # @return [Time]
     def modified_time
-      Time.parse(cocina_doc["modified"])
+      Time.parse(cocina["modified"])
     end
 
     # Release metadata for the object, as fetched from PURL.

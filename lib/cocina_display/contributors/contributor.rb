@@ -3,49 +3,29 @@
 module CocinaDisplay
   module Contributors
     # A contributor to a work, such as an author or publisher.
-    class Contributor
-      attr_reader :cocina
-
-      # Initialize a Contributor object with Cocina structured data.
-      # @param cocina [Hash] The Cocina structured data for the contributor.
-      def initialize(cocina)
-        @cocina = cocina
-      end
-
+    class Contributor < DescriptiveValue
       # String representation of the contributor, using display name with date.
       # @return [String, nil]
       def to_s
         display_name(with_date: true)
       end
 
-      # Support equality based on the underlying Cocina data.
-      # @param other [Object]
-      def ==(other)
-        other.is_a?(Contributor) && other.cocina == cocina
-      end
-
       # Is this contributor a human?
       # @return [Boolean]
       def person?
-        cocina["type"] == "person"
+        type == "person"
       end
 
       # Is this contributor an organization?
       # @return [Boolean]
       def organization?
-        cocina["type"] == "organization"
+        type == "organization"
       end
 
       # Is this contributor a conference?
       # @return [Boolean]
       def conference?
-        cocina["type"] == "conference"
-      end
-
-      # Is this contributor marked as primary?
-      # @return [Boolean]
-      def primary?
-        cocina["status"] == "primary"
+        type == "conference"
       end
 
       # Does this contributor have a role that indicates they are an author?
@@ -134,12 +114,6 @@ module CocinaDisplay
         @affiliations ||= Array(cocina["affiliation"]).map { |affiliation| Affiliation.new(affiliation) }
       end
 
-      # Identifiers for the contributor.
-      # @return [Array<Identifier>]
-      def identifiers
-        @identifiers ||= Array(cocina["identifier"]).map { |id| Identifier.new(id) }
-      end
-
       # Does this contributor have an ORCID?
       # @return [Boolean]
       def orcid?
@@ -150,7 +124,7 @@ module CocinaDisplay
       # @return [String, nil]
       # @example https://orcid.org/0000-0003-4168-7198
       def orcid
-        orcid_identifier&.uri
+        orcid_identifier&.url
       end
 
       # ORCID ID for the contributor, if present.
@@ -165,7 +139,7 @@ module CocinaDisplay
       # The first Identifier object containing an ORCID.
       # @return [CocinaDisplay::Identifier, nil]
       def orcid_identifier
-        identifiers.find { |id| id.type == "ORCID" }
+        identifiers.find { |id| id.scheme == "ORCID" }
       end
     end
   end

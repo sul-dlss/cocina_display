@@ -1,16 +1,8 @@
 module CocinaDisplay
   module Events
     # An event associated with an object, like publication.
-    class Event
+    class Event < DescriptiveValue
       include Comparable
-
-      attr_reader :cocina
-
-      # Initialize the event with Cocina event data.
-      # @param cocina [Hash] Cocina structured data for a single event
-      def initialize(cocina)
-        @cocina = cocina
-      end
 
       # Compare this {Event} to another {Event} using their {Date}s.
       # @note Also supports `event1.between?(event2, event3)` via {Comparable}.
@@ -25,18 +17,10 @@ module CocinaDisplay
       # Capitalizes the event's type, or its first date's type if untyped.
       # @return [String]
       def label
-        return cocina["displayLabel"] if cocina["displayLabel"].present?
+        return display_label if display_label
         return dates.map(&:label).first if date_only?
 
         type&.capitalize || date_types.first&.capitalize || "Event"
-      end
-
-      # The declared type of the event, like "publication" or "creation".
-      # @see https://github.com/sul-dlss/cocina-models/blob/main/docs/description_types.md#event-types
-      # @note This can differ from the contained date types.
-      # @return [String, nil]
-      def type
-        cocina["type"]
       end
 
       # All types of dates associated with this event.
@@ -82,7 +66,7 @@ module CocinaDisplay
         contributors.present? &&
           locations.present? &&
           (has_type?("publication") || types.empty?) &&
-          (dates.any? { |date| !date.encoding? } || dates.none?)
+          (dates.any? { |date| !date.encoded? } || dates.none?)
       end
 
       # All contributors associated with this event.
@@ -139,7 +123,7 @@ module CocinaDisplay
         # Choose a single date for each group with the same base value;
         # prefer encoded dates when there are duplicates.
         deduped_dates = dates.group_by(&:base_value).map do |base_value, group|
-          if (encoded = group.filter(&:encoding?)).any?
+          if (encoded = group.filter(&:encoded?)).any?
             encoded.first
           else
             group.first
@@ -148,7 +132,7 @@ module CocinaDisplay
 
         # Remove any ranges that duplicate part of an encoded non-range date
         ranges, singles = deduped_dates.partition { |date| date.is_a?(CocinaDisplay::Dates::DateRange) }
-        encoded_singles_dates = singles.filter(&:encoding?).flat_map(&:to_a)
+        encoded_singles_dates = singles.filter(&:encoded?).flat_map(&:to_a)
         ranges.reject! { |date_range| encoded_singles_dates.any? { |date| date_range.as_range.include?(date) } }
 
         (singles + ranges).sort

@@ -7,7 +7,7 @@ module CocinaDisplay
       # @example
       #  record.purl_url #=> "https://purl.stanford.edu/bx658jh7339"
       def purl_url
-        cocina_doc.dig("description", "purl")
+        cocina.dig("description", "purl")
       end
 
       # The oEmbed URL for the object, optionally with additional parameters.

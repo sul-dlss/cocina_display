@@ -196,7 +196,7 @@ module CocinaDisplay
         dates.filter!(&:parsed_date?)
         dates.reject!(&:approximate?) if ignore_qualified
         dates = dates.filter(&:primary?).presence || dates
-        dates = dates.filter(&:encoding?).presence || dates
+        dates = dates.filter(&:encoded?).presence || dates
 
         dates.min
       end

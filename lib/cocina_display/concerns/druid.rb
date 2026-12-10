@@ -8,7 +8,7 @@ module CocinaDisplay
       # @example
       #   record.druid #=> "druid:bb099mt5053"
       def druid
-        cocina_doc["externalIdentifier"]
+        cocina["externalIdentifier"]
       end
 
       # The DRUID for the object, without the +druid:+ prefix.

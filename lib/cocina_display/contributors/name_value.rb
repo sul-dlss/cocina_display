@@ -12,8 +12,8 @@ module CocinaDisplay
       # @example with dates
       #   name.to_s(with_date: true) # => "King, Martin Luther, Jr., 1929-1968"
       def to_s(with_date: false)
-        if cocina["value"].present?
-          cocina["value"]
+        if value
+          value
         elsif dates_str.present? && with_date
           Utils.compact_and_join([full_name_str, dates_str], delimiter: ", ")
         else

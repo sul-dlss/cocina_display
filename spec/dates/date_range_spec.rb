@@ -101,7 +101,7 @@ RSpec.describe CocinaDisplay::Dates::DateRange do
     end
 
     it "returns the encoding of the start date" do
-      expect(date_range.encoding).to eq("iso8601")
+      expect(date_range.encoding.code).to eq("iso8601")
     end
 
     context "when only the end date is present" do
@@ -114,7 +114,7 @@ RSpec.describe CocinaDisplay::Dates::DateRange do
       end
 
       it "returns the encoding of the end date" do
-        expect(date_range.encoding).to eq("marc")
+        expect(date_range.encoding.code).to eq("marc")
       end
     end
 
@@ -130,12 +130,12 @@ RSpec.describe CocinaDisplay::Dates::DateRange do
       end
 
       it "returns the top-level encoding" do
-        expect(date_range.encoding).to eq("edtf")
+        expect(date_range.encoding.code).to eq("edtf")
       end
 
       it "start and end dates also receive the encoding" do
-        expect(date_range.start.encoding).to eq("edtf")
-        expect(date_range.stop.encoding).to eq("edtf")
+        expect(date_range.start.encoding.code).to eq("edtf")
+        expect(date_range.stop.encoding.code).to eq("edtf")
       end
     end
   end

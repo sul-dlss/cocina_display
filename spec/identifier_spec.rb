@@ -25,8 +25,8 @@ RSpec.describe CocinaDisplay::Identifier do
       expect(subject.type).to eq("local")
     end
 
-    it "has no uri" do
-      expect(subject.uri).to be_nil
+    it "has no url" do
+      expect(subject.url).to be_nil
     end
 
     it "has a label" do
@@ -34,34 +34,6 @@ RSpec.describe CocinaDisplay::Identifier do
     end
 
     it { is_expected.not_to be_doi }
-  end
-
-  context "with parallel values" do
-    let(:cocina) do
-      {
-        "type" => "local",
-        "parallelValue" => [
-          {"value" => "zeng bu"},
-          {"value" => "增補", "valueLanguage" => {"code" => "chi"}}
-        ]
-      }
-    end
-
-    it "uses the main value for display" do
-      expect(subject.to_s).to eq("增補")
-    end
-
-    it "inherits the type from the parent" do
-      expect(subject.type).to eq("local")
-    end
-
-    it "has a label based on the type" do
-      expect(subject.label).to eq("Local identifier")
-    end
-
-    it "has all the values" do
-      expect(subject.parallel_values.map(&:to_s)).to eq(["zeng bu", "增補"])
-    end
   end
 
   context "with a local identifier (with displayLabel)" do
@@ -101,8 +73,8 @@ RSpec.describe CocinaDisplay::Identifier do
       }
     end
 
-    it "has a uri" do
-      expect(subject.uri).to eq("https://orcid.org/0000-0001-5028-5161")
+    it "has a url" do
+      expect(subject.url).to eq("https://orcid.org/0000-0001-5028-5161")
     end
 
     it "uses the uri for display" do
@@ -143,8 +115,12 @@ RSpec.describe CocinaDisplay::Identifier do
       expect(subject.identifier).to eq("0000-0001-5028-5161")
     end
 
-    it "has a type of ORCID" do
-      expect(subject.type).to eq("ORCID")
+    it "has a scheme of ORCID" do
+      expect(subject.scheme).to eq("ORCID")
+    end
+
+    it "has no recorded type" do
+      expect(subject.type).to be_nil
     end
 
     it "has a specific label" do
@@ -165,8 +141,8 @@ RSpec.describe CocinaDisplay::Identifier do
       }
     end
 
-    it "has a uri" do
-      expect(subject.uri).to eq("https://orcid.org/0000-0003-1916-3929")
+    it "has a url" do
+      expect(subject.url).to eq("https://orcid.org/0000-0003-1916-3929")
     end
   end
 
@@ -178,8 +154,12 @@ RSpec.describe CocinaDisplay::Identifier do
       }
     end
 
-    it "generates a doi.org uri" do
-      expect(subject.uri).to eq("https://doi.org/10.1234/doi")
+    it "generates a doi.org url" do
+      expect(subject.url).to eq("https://doi.org/10.1234/doi")
+    end
+
+    it "has no recorded uri" do
+      expect(subject.uri).to be_nil
     end
 
     it "uses the generated uri for display" do

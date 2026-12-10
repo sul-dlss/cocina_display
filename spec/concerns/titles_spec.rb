@@ -3,7 +3,7 @@ require "spec_helper"
 RSpec.describe CocinaDisplay::CocinaRecord do
   let(:titles) { [] }
   let(:part_label) { nil }
-  let(:cocina_doc) do
+  let(:cocina) do
     {
       "description" => {
         "title" => titles
@@ -19,32 +19,32 @@ RSpec.describe CocinaDisplay::CocinaRecord do
   # can this happen? oh well, we handle it anyway
   context "with no titles" do
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to be_nil }
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to be_nil }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to be_nil }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "\u{10FFFF}" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it { is_expected.to be_empty }
     end
 
     describe "#title_display_data" do
-      subject { described_class.new(cocina_doc).title_display_data }
+      subject { described_class.new(cocina).title_display_data }
       it { is_expected.to be_empty }
     end
   end
@@ -58,32 +58,32 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "2010 Machine Learning Data Set for NASA's Solar Dynamics Observatory - Atmospheric Imaging Assembly" }
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "2010 Machine Learning Data Set for NASA's Solar Dynamics Observatory - Atmospheric Imaging Assembly." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "2010 Machine Learning Data Set for NASA's Solar Dynamics Observatory - Atmospheric Imaging Assembly" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "2010 Machine Learning Data Set for NASAs Solar Dynamics Observatory Atmospheric Imaging Assembly" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it { is_expected.to be_empty }
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it { is_expected.to eq "Title" => ["2010 Machine Learning Data Set for NASA's Solar Dynamics Observatory - Atmospheric Imaging Assembly"] }
     end
@@ -103,32 +103,32 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "M. de Courville" }
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "M. de Courville : [estampe]" }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "M. de Courville : [estampe]" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "M de Courville estampe" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it { is_expected.to be_empty }
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it { is_expected.to eq "Title" => ["M. de Courville : [estampe]"] }
     end
@@ -152,32 +152,32 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "The Ingersoll-Gladstone controversy on Christianity" }
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "The Ingersoll-Gladstone controversy on Christianity : two articles from the North American review." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "The Ingersoll-Gladstone controversy on Christianity : two articles from the North American review" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "IngersollGladstone controversy on Christianity two articles from the North American review" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it { is_expected.to be_empty }
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it { is_expected.to eq "Title" => ["The Ingersoll-Gladstone controversy on Christianity : two articles from the North American review"] }
     end
@@ -199,7 +199,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "L'autre title" }
     end
   end
@@ -222,32 +222,32 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "Oral history interview with anonymous, white, female, SNCC volunteer, 0405 (sides 1 and 2), Laurel, Mississippi" }
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "Oral history interview with anonymous, white, female, SNCC volunteer, 0405 (sides 1 and 2), Laurel, Mississippi. 0405." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "Oral history interview with anonymous, white, female, SNCC volunteer, 0405 (sides 1 and 2), Laurel, Mississippi. 0405" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "anonymous white female SNCC volunteer 0405 sides 1 and 2 Laurel Mississippi 0405" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it { is_expected.to be_empty }
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it { is_expected.to eq "Title" => ["Oral history interview with anonymous, white, female, SNCC volunteer, 0405 (sides 1 and 2), Laurel, Mississippi. 0405"] }
     end
@@ -286,27 +286,27 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "Teshuvot she'ilot" } # main value of primary (first untyped) title
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "Teshuvot she'ilot." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "Teshuvot she'ilot" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "Teshuvot sheilot" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it do
         is_expected.to eq [
           "תשובות שאילות", # parallel of primary title
@@ -318,7 +318,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it do
         is_expected.to eq(
@@ -379,27 +379,27 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "The Child Dreams (1993) revised script" } # primary title
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "The Child Dreams (1993) revised script." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "The Child Dreams (1993) revised script" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "Child Dreams 1993 revised script" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it do
         is_expected.to eq [
           "ha-Yeled ḥalom : maḥazeh be-arbaʻah ḥalaḳim", # alternative, transliterated
@@ -410,7 +410,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it do
         is_expected.to eq(
@@ -482,27 +482,27 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "Sefer Bet nadiv" } # parallel marked as primary
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "Sefer Bet nadiv : sheʼelot u-teshuvot, ḥidushe Torah, derashot." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "Sefer Bet nadiv : sheʼelot u-teshuvot, ḥidushe Torah, derashot" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "Sefer Bet nadiv sheʼelot uteshuvot ḥidushe Torah derashot" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it do
         is_expected.to eq [
           "ספר בית נדיב : שאלות ותשובות, חידושי תורה, דרשות", # parallel of primary title
@@ -515,7 +515,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it do
         is_expected.to eq(
@@ -553,32 +553,32 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     let(:part_label) { "Series 1, Volume 1" }
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "Archives parlementaires de 1787 à 1860" }
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "Archives parlementaires de 1787 à 1860 : recueil complet des débats législatifs & politiques des chambres françaises imprimé par ordre du Sénat et de la Chambre des députés sous la direction de m. J. Mavidal ... et de m. E. Laurent. Series 1, Volume 1." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "Archives parlementaires de 1787 à 1860 : recueil complet des débats législatifs & politiques des chambres françaises imprimé par ordre du Sénat et de la Chambre des députés sous la direction de m. J. Mavidal ... et de m. E. Laurent. Series 1, Volume 1" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "Archives parlementaires de 1787 a 1860 recueil complet des débats législatifs politiques des chambres françaises imprime par ordre du Sénat et de la Chambre des députés sous la direction de m J Mavidal et de m E Laurent Series 1 Volume 1" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it { is_expected.to eq ["Archives parlementaires. Series 1, Volume 1"] }
     end
 
     describe "#title_display_data" do
-      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina_doc).title_display_data) }
+      subject { CocinaDisplay::DisplayData.to_hash(described_class.new(cocina).title_display_data) }
 
       it do
         is_expected.to eq(
@@ -612,27 +612,27 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     let(:part_label) { "Risale-i ahlak" }
 
     describe "#short_title" do
-      subject { described_class.new(cocina_doc).short_title }
+      subject { described_class.new(cocina).short_title }
       it { is_expected.to eq "Mehmet Sadik Rifat Pasha's Risale-i ahlak" }
     end
 
     describe "#full_title" do
-      subject { described_class.new(cocina_doc).full_title }
+      subject { described_class.new(cocina).full_title }
       it { is_expected.to eq "Mehmet Sadik Rifat Pasha's Risale-i ahlak." }
     end
 
     describe "#display_title" do
-      subject { described_class.new(cocina_doc).display_title }
+      subject { described_class.new(cocina).display_title }
       it { is_expected.to eq "Mehmet Sadik Rifat Pasha's Risale-i ahlak" }
     end
 
     describe "#sort_title" do
-      subject { described_class.new(cocina_doc).sort_title }
+      subject { described_class.new(cocina).sort_title }
       it { is_expected.to eq "Mehmet Sadik Rifat Pashas Risalei ahlak" }
     end
 
     describe "#additional_titles" do
-      subject { described_class.new(cocina_doc).additional_titles }
+      subject { described_class.new(cocina).additional_titles }
       it do
         is_expected.to eq [
           # alternative title
@@ -660,7 +660,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
 
     describe "#title_display_data" do
       subject do
-        described_class.new(cocina_doc).title_display_data(exclude_primary: exclude_primary).each_with_object({}) do |display_data, output|
+        described_class.new(cocina).title_display_data(exclude_primary: exclude_primary).each_with_object({}) do |display_data, output|
           output[display_data.label] = display_data.values
         end
       end

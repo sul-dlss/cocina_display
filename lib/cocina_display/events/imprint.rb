@@ -5,7 +5,7 @@ module CocinaDisplay
       # Imprints are labelled "Imprint" unless overridden by a displayLabel.
       # @return [String]
       def label
-        cocina["displayLabel"].presence || "Imprint"
+        display_label || "Imprint"
       end
 
       # Imprint statement for a book, formatted using typical conventions.
@@ -29,7 +29,7 @@ module CocinaDisplay
       def display_dates
         # Choose a single date for each group with the same base value
         deduped_dates = dates.group_by(&:base_value).map do |base_value, group|
-          if (unencoded = group.reject(&:encoding?)).any?
+          if (unencoded = group.reject(&:encoded?)).any?
             unencoded.first
           else
             group.first
@@ -38,7 +38,7 @@ module CocinaDisplay
 
         # Remove any ranges that duplicate part of an unencoded non-range date
         ranges, singles = deduped_dates.partition { |date| date.is_a?(CocinaDisplay::Dates::DateRange) }
-        unencoded_singles_dates = singles.reject(&:encoding?).flat_map(&:to_a)
+        unencoded_singles_dates = singles.reject(&:encoded?).flat_map(&:to_a)
         ranges.reject! { |date_range| unencoded_singles_dates.any? { |date| date_range.as_range.include?(date) } }
 
         (singles + ranges).sort

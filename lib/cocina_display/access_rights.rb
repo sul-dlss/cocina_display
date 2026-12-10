@@ -5,20 +5,14 @@ module CocinaDisplay
   #   download rights per file. An object's download rights are a summary of its files' defaults.
   # @note The rules follow stacks' CocinaAbility, which enforces them.
   class AccessRights
+    include JsonBacked
+
     # What a requester needs in order to be granted each kind of right.
     REQUIREMENTS = {
       "world" => :none,
       "stanford" => :stanford_login,
       "location-based" => :location
     }.freeze
-
-    # Underlying access hash from the Cocina JSON.
-    attr_reader :cocina
-
-    # @param cocina [Hash] a Cocina "access" hash
-    def initialize(cocina)
-      @cocina = cocina
-    end
 
     # View rights.
     # @return [String, nil]

@@ -51,7 +51,7 @@ module CocinaDisplay
       def purls
         return [] unless purl_url.present?
 
-        CocinaDisplay::DisplayData.descriptive_values_from_strings([purl_url], label: I18n.t("cocina_display.field_label.purl"))
+        CocinaDisplay::DisplayData.labelled_values_from_strings([purl_url], label: I18n.t("cocina_display.field_label.purl"))
       end
     end
   end

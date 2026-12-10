@@ -47,7 +47,7 @@ The `CocinaRecord` class provides some methods to access common fields, as well 
 > record.iiif_manifest_url
 => "https://purl.stanford.edu/bb112zx3193/iiif3/manifest"
 # access the hash representation
-> record.cocina_doc.dig("description", "contributor", 0, "name", 0, "value")
+> record.cocina.dig("description", "contributor", 0, "name", 0, "value")
 => "Hearst Magazines, Inc."
 ```
 

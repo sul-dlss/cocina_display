@@ -37,7 +37,6 @@ module CocinaDisplay
         @cocina = cocina
         @start = start
         @stop = stop
-        @type = cocina["type"]
       end
 
       # The joined values of the start and stop dates.
@@ -64,8 +63,7 @@ module CocinaDisplay
 
       # The encoding value for the range.
       # Uses the start encoding, stop encoding, or top-level encoding in that order.
-      # @see CocinaDisplay::Date#encoding
-      # @return [String, nil]
+      # @return [CocinaDisplay::Encoding, nil]
       def encoding
         start&.encoding || stop&.encoding || super
       end

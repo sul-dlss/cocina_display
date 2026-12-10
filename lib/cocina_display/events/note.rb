@@ -1,7 +1,7 @@
 module CocinaDisplay
   module Events
     # Notes represented in a Cocina event, like issuance or edition notes.
-    class Note
+    class Note < DescriptiveValue
       include Parallel
 
       # Display methods reference the main note value. For parallel values,
@@ -11,7 +11,7 @@ module CocinaDisplay
       # The display label for the note.
       # @return [String]
       def label
-        cocina["displayLabel"].presence ||
+        display_label ||
           I18n.t(type&.parameterize&.underscore, default: :default, scope: "cocina_display.field_label.event.note")
       end
 

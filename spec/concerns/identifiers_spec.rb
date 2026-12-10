@@ -3,7 +3,7 @@ require "spec_helper"
 RSpec.describe CocinaDisplay::CocinaRecord do
   let(:druid) { "bx658jh7339" }
   let(:cocina_json) { File.read(file_fixture("#{druid}.json")) }
-  let(:cocina_doc) { JSON.parse(cocina_json) }
+  let(:cocina) { JSON.parse(cocina_json) }
 
   subject { described_class.from_json(cocina_json) }
 
@@ -200,9 +200,9 @@ RSpec.describe CocinaDisplay::CocinaRecord do
   end
 
   describe "#identifier_display_data" do
-    subject { described_class.new(cocina_doc) }
+    subject { described_class.new(cocina) }
 
-    let(:cocina_doc) do
+    let(:cocina) do
       {
         "identification" => {
           "doi" => "identification-doi"
@@ -264,9 +264,9 @@ RSpec.describe CocinaDisplay::CocinaRecord do
   end
 
   describe "#identifiers" do
-    subject { described_class.new(cocina_doc) }
+    subject { described_class.new(cocina) }
 
-    let(:cocina_doc) do
+    let(:cocina) do
       {
         "identification" => {
           "doi" => "identification-doi"

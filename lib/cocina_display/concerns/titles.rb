@@ -85,14 +85,14 @@ module CocinaDisplay
       # The titles from the Cocina document, as an array of hashes.
       # @return [Array<Hash>]
       def cocina_titles
-        @cocina_titles ||= Array(cocina_doc.dig("description", "title"))
+        @cocina_titles ||= Array(cocina.dig("description", "title"))
       end
 
       # The catalog links from the Cocina document, as an array of hashes.
       # These link to FOLIO and can include part labels used to construct titles.
       # @return [Array<Hash>]
       def catalog_links
-        @catalog_links ||= Array(cocina_doc.dig("identification", "catalogLinks"))
+        @catalog_links ||= Array(cocina.dig("identification", "catalogLinks"))
       end
 
       # Part label for digital serials display from FOLIO, if any.

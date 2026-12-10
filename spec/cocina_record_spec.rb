@@ -5,9 +5,9 @@ require "spec_helper"
 RSpec.describe CocinaDisplay::CocinaRecord do
   let(:druid) { "bx658jh7339" }
   let(:cocina_json) { File.read(file_fixture("#{druid}.json")) }
-  let(:cocina_doc) { JSON.parse(cocina_json) }
+  let(:cocina) { JSON.parse(cocina_json) }
 
-  subject { described_class.new(cocina_doc) }
+  subject { described_class.new(cocina) }
 
   describe "#fetch" do
     before do
@@ -41,7 +41,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     context "with a stub object" do
-      let(:cocina_doc) { {} }
+      let(:cocina) { {} }
 
       it "returns nil" do
         expect(subject.content_type).to be_nil
@@ -131,7 +131,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     context "when the license is not in the config" do
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "access" => {
             "license" => "http://example.com/license/not-in-config"

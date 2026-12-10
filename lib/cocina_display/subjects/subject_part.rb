@@ -1,12 +1,13 @@
 module CocinaDisplay
   module Subjects
     # A descriptive value that can be part of a structured Subject.
-    class SubjectPart
-      attr_reader :cocina
+    class SubjectPart < DescriptiveValue
+      # Allow setting the type manually, e.g. via inheritance from parent {Subject}.
+      attr_writer :type
 
       # The type of the subject part, like "person", "title", or "time".
       # @see https://github.com/sul-dlss/cocina-models/blob/main/docs/description_types.md#subject-part-types-for-structured-value
-      attr_accessor :type
+      def type = @type || super
 
       # Create SubjectParts from Cocina structured data.
       # Pre-coordinated string values will be split into multiple SubjectParts.
@@ -37,20 +38,6 @@ module CocinaDisplay
       # @return [Array<String>]
       def self.atomic_types
         SUBJECT_PART_TYPES.keys - ["place"]
-      end
-
-      # Initialize a SubjectPart object with Cocina structured data.
-      # @param cocina [Hash] The Cocina structured data for the subject part.
-      def initialize(cocina)
-        @cocina = cocina
-        @type = cocina["type"]
-      end
-
-      # The display string for the subject part.
-      # Subclasses should override this method to provide specific formatting.
-      # @return [String]
-      def to_s
-        cocina["value"]
       end
     end
 
@@ -109,12 +96,6 @@ module CocinaDisplay
 
     # A subject part representing a named place.
     class PlaceSubjectPart < SubjectPart
-      # A URI identifying the place, if available.
-      # @return [String, nil]
-      def uri
-        cocina["uri"]
-      end
-
       # True if the place has a geonames.org URI.
       # @return [Boolean]
       def geonames?

@@ -1,7 +1,7 @@
 module CocinaDisplay
   module Subjects
     # A Subject in Cocina structured data, possibly in multiple languages.
-    class Subject
+    class Subject < DescriptiveValue
       include Parallel
 
       # String representation and parts reference the main parallel value.

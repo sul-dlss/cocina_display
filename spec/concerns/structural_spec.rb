@@ -5,9 +5,9 @@ require "spec_helper"
 RSpec.describe CocinaDisplay::CocinaRecord do
   let(:druid) { "bb099mt5053" }
   let(:cocina_json) { File.read(file_fixture("#{druid}.json")) }
-  let(:cocina_doc) { JSON.parse(cocina_json) }
+  let(:cocina) { JSON.parse(cocina_json) }
 
-  subject { described_class.new(cocina_doc) }
+  subject { described_class.new(cocina) }
 
   describe "#files" do
     it "returns an array of file objects" do
@@ -80,7 +80,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
 
     context "when there is an image but it has zero dimensions" do
-      let(:cocina_doc) do
+      let(:cocina) do
         {
           "externalIdentifier" => "druid:bk264hq9320",
           "structural" => {
@@ -141,7 +141,7 @@ RSpec.describe CocinaDisplay::CocinaRecord do
 
     context "when the object is not a member of any collections" do
       before do
-        cocina_doc["structural"].delete("isMemberOf")
+        cocina["structural"].delete("isMemberOf")
       end
 
       it "returns an empty array" do
