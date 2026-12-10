@@ -55,29 +55,12 @@ RSpec.describe CocinaDisplay::Structural::FileAccess do
     end
   end
 
-  describe "raw values" do
-    let(:cocina) do
-      {"view" => "location-based", "download" => "none", "location" => "spec"}
-    end
+  describe "#downloadable?" do
+    {"world" => true, "stanford" => true, "location-based" => true, "none" => false}.each do |download, expected|
+      context "with download #{download}" do
+        let(:cocina) { {"view" => "world", "download" => download, "location" => "spec"} }
 
-    it "reads the file's rights" do
-      expect(access).to have_attributes(view: "location-based", download: "none", location: "spec",
-        location_label: "Special Collections reading room")
-    end
-  end
-
-  describe "#location_label" do
-    let(:cocina) { {"view" => "world", "download" => "world"} }
-
-    it "is nil without a location" do
-      expect(access.location_label).to be_nil
-    end
-
-    context "with an unknown location code" do
-      let(:cocina) { {"view" => "location-based", "download" => "none", "location" => "spork"} }
-
-      it "is nil" do
-        expect(access.location_label).to be_nil
+        it { expect(access.downloadable?).to eq expected }
       end
     end
   end

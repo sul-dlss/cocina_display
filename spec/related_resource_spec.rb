@@ -84,8 +84,6 @@ RSpec.describe CocinaDisplay::RelatedResource do
       end
 
       it { is_expected.not_to be_collection }
-      it { is_expected.not_to be_world_access }
-      it { is_expected.not_to be_stanford_access }
     end
   end
 

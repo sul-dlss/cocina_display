@@ -4,6 +4,8 @@ module CocinaDisplay
   # Public Cocina metadata for an SDR object, as fetched from PURL.
   class CocinaRecord < JsonBackedRecord
     include CocinaDisplay::Concerns::Accesses
+    include CocinaDisplay::Concerns::Rights
+    include CocinaDisplay::Concerns::RightsStatements
     include CocinaDisplay::Concerns::Events
     include CocinaDisplay::Concerns::Contributors
     include CocinaDisplay::Concerns::Druid
@@ -41,31 +43,6 @@ module CocinaDisplay
     # @return [Time]
     def modified_time
       Time.parse(cocina_doc["modified"])
-    end
-
-    # Copyright statement from Cocina access metadata.
-    # @return [String, nil]
-    def copyright
-      cocina_doc.dig("access", "copyright")
-    end
-
-    # Use and reproduction statement from Cocina access metadata.
-    # @return [String, nil]
-    def use_and_reproduction
-      cocina_doc.dig("access", "useAndReproductionStatement")
-    end
-
-    # Description of the license
-    # @return [String, nil]
-    def license_description
-      @license_description ||=
-        license ? License.new(url: license).description : nil
-    end
-
-    # License URI
-    # @return [String, nil]
-    def license
-      cocina_doc.dig("access", "license")
     end
 
     # Release metadata for the object, as fetched from PURL.
