@@ -15,6 +15,28 @@ RSpec.describe CocinaDisplay::Structural::File do
     end
   end
 
+  describe "text attributes" do
+    context "with SDR-generated captions" do
+      let(:cocina) do
+        {"filename" => "video.vtt", "languageTag" => "en", "sdrGeneratedText" => true, "correctedForAccessibility" => false}
+      end
+
+      it { is_expected.to have_attributes(language_tag: "en", sdr_generated_text?: true, corrected_for_accessibility?: false) }
+    end
+
+    context "with captions corrected for accessibility" do
+      let(:cocina) { {"filename" => "video.vtt", "correctedForAccessibility" => true} }
+
+      it { is_expected.to be_corrected_for_accessibility }
+    end
+
+    context "when the attributes were compacted away" do
+      let(:cocina) { {"filename" => "video.vtt"} }
+
+      it { is_expected.to have_attributes(language_tag: nil, sdr_generated_text?: false, corrected_for_accessibility?: false) }
+    end
+  end
+
   describe "#download_url" do
     context "when file has a space" do
       let(:cocina) do
