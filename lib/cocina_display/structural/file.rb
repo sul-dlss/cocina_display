@@ -46,6 +46,25 @@ module CocinaDisplay
         cocina["size"]
       end
 
+      # Language of the file's content, such as for captions or transcripts.
+      # @return [String, nil] BCP 47 language tag
+      # @example "en", "es-MX"
+      def language_tag
+        cocina["languageTag"]
+      end
+
+      # True if SDR generated the file's text, such as automatic captions or OCR.
+      # @return [Boolean]
+      def sdr_generated_text?
+        cocina.fetch("sdrGeneratedText", false)
+      end
+
+      # True if the file's text was corrected to make it accessible.
+      # @return [Boolean]
+      def corrected_for_accessibility?
+        cocina.fetch("correctedForAccessibility", false)
+      end
+
       # True if this file was marked as a thumbnail and has nonzero dimensions.
       # @return [Boolean]
       def thumbnail?
