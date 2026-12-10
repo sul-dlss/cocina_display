@@ -161,6 +161,7 @@ DEPENDENCIES
   cocina_display!
   debug (~> 1.11)
   irb
+  parallel (~> 1.28)
   rake (~> 13.0)
   rspec (~> 3.0)
   simplecov (~> 1.2.0)

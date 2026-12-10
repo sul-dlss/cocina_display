@@ -8,3 +8,4 @@ gemspec
 gem "irb"
 gem "debug", "~> 1.11"
 gem "webmock", "~> 5.1"
+gem "parallel", "~> 1.28" # for script/compare_output.rb
