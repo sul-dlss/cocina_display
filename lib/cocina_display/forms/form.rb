@@ -4,8 +4,15 @@ module CocinaDisplay
   # Classes for extracting format/genre information from a Cocina object.
   module Forms
     # A form associated with part or all of a Cocina object.
+    # Can be expressed as several {FormValue}s in different languages/scripts.
     class Form
-      attr_reader :cocina, :delimiter
+      include Parallel
+
+      attr_reader :delimiter
+
+      # Display methods reference the main form value. For parallel values,
+      # see #translated_value and #transliterated_value.
+      delegate :to_s, :flat_value, :values, to: :main_value
 
       # Create a Form object from Cocina structured data.
       # Delegates to subclasses for specific types.
@@ -26,26 +33,8 @@ module CocinaDisplay
       # @param cocina [Hash]
       # @param delimiter [String] The delimiter to use when flattening for display
       def initialize(cocina, delimiter: " > ")
-        @cocina = cocina
+        super(cocina)
         @delimiter = delimiter
-      end
-
-      # The value to use for display.
-      # @return [String]
-      def to_s
-        flat_value
-      end
-
-      # Single concatenated string value for the form.
-      # @return [String]
-      def flat_value
-        Utils.compact_and_join(values, delimiter: delimiter)
-      end
-
-      # The raw values from the Cocina data, flattened if nested.
-      # @return [String]
-      def values
-        Utils.flatten_nested_values(cocina).pluck("value").compact_blank
       end
 
       # The label to use for display.
@@ -55,18 +44,18 @@ module CocinaDisplay
         cocina["displayLabel"].presence || type_label
       end
 
-      # The type of form, such as "genre", "extent", etc.
-      # @return [String, nil]
-      def type
-        cocina["type"]
-      end
-
       private
 
       # Type-specific label for this form value.
       # @return [String]
       def type_label
         I18n.t(type&.parameterize&.underscore, default: :form, scope: "cocina_display.field_label.form")
+      end
+
+      # The class to use for parallel values.
+      # @return [Class]
+      def parallel_value_class
+        FormValue
       end
     end
   end

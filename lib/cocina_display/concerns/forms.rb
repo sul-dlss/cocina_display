@@ -115,13 +115,14 @@ module CocinaDisplay
       # Collapses all nested form values into an array of {Form} objects.
       # Checks both description.form and description.geographic.form.
       # Preserves resource type without flattening, since it can be structured.
+      # Preserves parallel forms without flattening, so they keep their parallel values.
       # @return [Array<Form>]
       def all_forms
         @all_forms ||= Enumerator::Chain.new(
           path("$.description.form.*"),
           path("$.description.geographic.*.form.*")
         )
-          .flat_map { |form| Utils.flatten_nested_values(form, atomic_types: ["resource type"]) }
+          .flat_map { |form| form["parallelValue"].present? ? [form] : Utils.flatten_nested_values(form, atomic_types: ["resource type"]) }
           .map { |form| CocinaDisplay::Forms::Form.from_cocina(form) }
       end
 

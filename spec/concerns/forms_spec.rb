@@ -213,6 +213,25 @@ RSpec.describe CocinaDisplay::CocinaRecord do
       end
     end
 
+    context "with parallel form values" do
+      let(:forms) do
+        [
+          {
+            "type" => "form",
+            "source" => {"code" => "gmd"},
+            "parallelValue" => [
+              {"value" => "cartographic material", "valueLanguage" => {"code" => "eng"}},
+              {"value" => "地図資料", "valueLanguage" => {"code" => "jpn"}}
+            ]
+          }
+        ]
+      end
+
+      it "uses the main value" do
+        is_expected.to eq(["地図資料"])
+      end
+    end
+
     context "with grouped values (fixture data)" do
       let(:druid) { "sw705fr7011" }
       let(:cocina_json) { File.read(file_fixture("#{druid}.json")) }
@@ -280,6 +299,28 @@ RSpec.describe CocinaDisplay::CocinaRecord do
 
       it "capitalizes and deduplicates genres" do
         is_expected.to eq(["Picture", "Portraits-18e siècle."])
+      end
+    end
+
+    context "with parallel genre values" do
+      let(:forms) do
+        [
+          {
+            "type" => "genre",
+            "parallelValue" => [
+              {"value" => "photographs", "valueLanguage" => {"code" => "eng"}},
+              {"value" => "fotografías", "valueLanguage" => {"code" => "spa"}}
+            ]
+          }
+        ]
+      end
+
+      it "capitalizes the main value" do
+        is_expected.to eq(["Fotografías"])
+      end
+
+      it "capitalizes the translated value" do
+        expect(record.all_forms.first.translated_value.to_s).to eq("Photographs")
       end
     end
   end

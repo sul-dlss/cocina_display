@@ -3,7 +3,9 @@
 module CocinaDisplay
   module Contributors
     # A name associated with a contributor, potentially in multiple languages.
-    class Name < Parallel::Parallel
+    class Name
+      include Parallel
+
       # The name is represented by the main parallel value.
       delegate :to_s, :forename_str, :surname_str, to: :main_value
 

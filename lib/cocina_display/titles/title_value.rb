@@ -1,7 +1,7 @@
 module CocinaDisplay
   module Titles
     # A Title associated with an item in a single language.
-    class TitleValue < Parallel::ParallelValue
+    class TitleValue < ParallelValue
       # Part types for structured titles.
       # @see https://github.com/sul-dlss/cocina-models/blob/main/docs/description_types.md#title-part-types-for-structured-value
       PART_TYPES = ["main title", "nonsorting characters", "part name", "part number", "subtitle"].freeze

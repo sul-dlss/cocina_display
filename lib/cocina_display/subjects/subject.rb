@@ -1,7 +1,9 @@
 module CocinaDisplay
   module Subjects
     # A Subject in Cocina structured data, possibly in multiple languages.
-    class Subject < Parallel::Parallel
+    class Subject
+      include Parallel
+
       # String representation and parts reference the main parallel value.
       delegate :to_s, :delimiter, :subject_parts, :values, to: :main_value
 

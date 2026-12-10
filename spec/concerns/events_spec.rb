@@ -852,6 +852,43 @@ RSpec.describe CocinaDisplay::CocinaRecord do
         "Copyright statement" => ["c2019"]
       })
     end
+
+    context "with parallel notes" do
+      let(:cocina) do
+        {
+          "description" => {
+            "event" => [
+              {
+                "note" => [
+                  {
+                    "type" => "issuance",
+                    "parallelValue" => [
+                      {"value" => "Monographic", "valueLanguage" => {"code" => "eng"}},
+                      {"value" => "Monographique", "valueLanguage" => {"code" => "fre"}}
+                    ]
+                  },
+                  {
+                    "type" => "edition",
+                    "parallelValue" => [
+                      {"value" => "First edition", "valueLanguage" => {"code" => "eng"}},
+                      {"value" => "Первое издание", "valueLanguage" => {"code" => "rus"}}
+                    ]
+                  }
+                ],
+                "type" => "publication"
+              }
+            ]
+          }
+        }
+      end
+
+      it "uses the main value with the type of the note" do
+        is_expected.to eq({
+          "Issuance" => ["monographique"],
+          "Edition" => ["Первое издание"]
+        })
+      end
+    end
   end
 
   describe "#event_display_data" do

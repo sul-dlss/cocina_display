@@ -1,7 +1,7 @@
 module CocinaDisplay
   module Subjects
     # A subject in Cocina structured data in a single language/script.
-    class SubjectValue < Parallel::ParallelValue
+    class SubjectValue < ParallelValue
       # Array of display strings for each part of the subject.
       # Used for search, where each value should be indexed separately.
       # @return [Array<String>]

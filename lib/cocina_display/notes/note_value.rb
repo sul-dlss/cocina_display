@@ -1,7 +1,7 @@
 module CocinaDisplay
   module Notes
     # A Note associated with an item in a single language.
-    class NoteValue < Parallel::ParallelValue
+    class NoteValue < ParallelValue
       ABSTRACT_TYPES = ["summary", "abstract", "scope and content"].freeze
       ABSTRACT_DISPLAY_LABEL_REGEX = /Abstract|Summary|Scope and content/i
       PREFERRED_CITATION_TYPES = ["preferred citation"].freeze
