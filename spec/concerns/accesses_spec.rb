@@ -351,6 +351,49 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
   end
 
+  describe "#location_label" do
+    context "with a known location" do
+      let(:cocina_access) { {"view" => "location-based", "download" => "location-based", "location" => "spec"} }
+
+      it { expect(record.location_label).to eq "Special Collections reading room" }
+    end
+
+    context "with an unknown location" do
+      let(:cocina_access) { {"view" => "location-based", "download" => "location-based", "location" => "spork"} }
+
+      it { expect(record.location_label).to be_nil }
+    end
+
+    context "without a location" do
+      let(:cocina_access) { {"view" => "world", "download" => "world"} }
+
+      it { expect(record.location_label).to be_nil }
+    end
+  end
+
+  describe "embargo" do
+    context "with a release date in the future" do
+      let(:cocina_access) { {"view" => "dark", "embargo" => {"releaseDate" => 1.year.from_now.iso8601}} }
+
+      it { is_expected.to be_embargoed }
+      it { expect(record.embargo_release_date).to eq 1.year.from_now.to_date }
+    end
+
+    context "with a release date in the past" do
+      let(:cocina_access) { {"view" => "world", "embargo" => {"releaseDate" => "2020-01-01T00:00:00.000+00:00"}} }
+
+      it { is_expected.not_to be_embargoed }
+      it { expect(record.embargo_release_date).to eq Date.new(2020, 1, 1) }
+    end
+
+    context "without an embargo" do
+      let(:cocina_access) { {"view" => "world"} }
+
+      it { is_expected.not_to be_embargoed }
+      it { expect(record.embargo_release_date).to be_nil }
+    end
+  end
+
   describe "#urls" do
     it "returns an array of Url objects" do
       expect(record.urls).to contain_exactly(

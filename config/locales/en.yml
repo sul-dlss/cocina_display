@@ -104,3 +104,12 @@ en:
     contributor:
       role:
         default: Associated with
+    # Codes from https://github.com/sul-dlss/cocina-models/blob/main/openapi.yml
+    # Labels from https://consul.stanford.edu/display/chimera/Rights+Metadata+Locations
+    location:
+      spec: Special Collections reading room
+      music: Music Library - main area
+      ars: Archive of Recorded Sound listening room
+      art: Art Library
+      hoover: Hoover Library
+      m&m: Media & Microtext
