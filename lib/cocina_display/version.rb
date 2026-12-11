@@ -2,5 +2,5 @@
 
 # :nodoc:
 module CocinaDisplay
-  VERSION = "2.15.0" # :nodoc:
+  VERSION = "3.0.0" # :nodoc:
 end
