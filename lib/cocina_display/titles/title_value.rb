@@ -158,7 +158,7 @@ module CocinaDisplay
       # @return [String]
       def pad_nonsorting(value)
         case value.strip
-        when /.*-$/, /.*'$/, /.*\[$/, "ה"  # No padding after a trailing hyphen (al-), apostrophe (L'), or open bracket, or the Hebrew article ה
+        when /.*-$/, /.*'$/, /.*\[$/, /.*\($/, "ה"  # No padding after a trailing hyphen (al-), apostrophe (L'), open bracket, or open parenthesis, or the Hebrew article ה
           value.strip
         when ""  # No nonsorting characters; return empty string
           ""
