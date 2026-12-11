@@ -204,6 +204,35 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
   end
 
+  # druid:mb127bq5886
+  context "with an open bracket as nonsorting characters and no nonsorting character count" do
+    let(:titles) do
+      [
+        {
+          "structuredValue" => [
+            {"value" => "[", "type" => "nonsorting characters"},
+            {"value" => "Brunton Compass].", "type" => "main title"}
+          ]
+        }
+      ]
+    end
+
+    describe "#short_title" do
+      subject { described_class.new(cocina).short_title }
+      it { is_expected.to eq "[Brunton Compass]." }
+    end
+
+    describe "#display_title" do
+      subject { described_class.new(cocina).display_title }
+      it { is_expected.to eq "[Brunton Compass]" }
+    end
+
+    describe "#sort_title" do
+      subject { described_class.new(cocina).sort_title }
+      it { is_expected.to eq "Brunton Compass" }
+    end
+  end
+
   # druid:sw705fr7011
   context "with part number and nonsorting characters" do
     let(:titles) do
