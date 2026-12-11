@@ -22,12 +22,6 @@ module CocinaDisplay
 
       private
 
-      # Is this a structured resource type?
-      # @return [Boolean]
-      def structured?
-        cocina.key?("structuredValue")
-      end
-
       # The primary type, if this is a structured self-deposit resource type.
       # @return [String, nil]
       def primary_type

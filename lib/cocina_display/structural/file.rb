@@ -2,8 +2,7 @@ module CocinaDisplay
   module Structural
     # Represents a single file in a Cocina object.
     class File
-      # Underlying hash parsed from Cocina JSON.
-      attr_reader :cocina
+      include JsonBacked
 
       # URL to Stacks environment that will serve this file.
       attr_reader :base_url
@@ -13,7 +12,7 @@ module CocinaDisplay
       # @param druid [String] DRUID (without "druid:" prefix) of the object this file belongs to
       # @note Staging objects can't infer their DRUID and need it passed in explicitly.
       def initialize(cocina, druid:, base_url: "https://stacks.stanford.edu")
-        @cocina = cocina
+        super(cocina)
         @base_url = base_url
         @druid = druid
       end

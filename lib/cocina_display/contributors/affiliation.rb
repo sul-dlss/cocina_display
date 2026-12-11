@@ -3,15 +3,7 @@
 module CocinaDisplay
   module Contributors
     # An affiliation associated with a contributor.
-    class Affiliation
-      attr_reader :cocina
-
-      # Initialize an Affiliation from Cocina structured data.
-      # @param cocina [Hash]
-      def initialize(cocina)
-        @cocina = cocina
-      end
-
+    class Affiliation < DescriptiveValue
       # String representation of the affiliation, using display name.
       # @return [String, nil]
       def to_s
@@ -35,7 +27,7 @@ module CocinaDisplay
       # @return [String, nil]
       # @example https://ror.org/00f54p054
       def ror
-        ror_identifier&.uri
+        ror_identifier&.url
       end
 
       # ROR ID for the Affiliation, if present.
@@ -63,7 +55,7 @@ module CocinaDisplay
       # @note This will usually be the most general ROR ID, if multiple.
       # @return [CocinaDisplay::Identifier, nil]
       def ror_identifier
-        identifiers.find { |id| id.type == "ROR" }
+        identifiers.find { |id| id.scheme == "ROR" }
       end
     end
   end

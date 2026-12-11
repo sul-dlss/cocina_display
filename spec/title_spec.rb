@@ -3,10 +3,10 @@
 require "spec_helper"
 
 RSpec.describe CocinaDisplay::Titles::Title do
-  subject { described_class.new(cocina_doc) }
+  subject { described_class.new(cocina) }
 
   context "with parallel structured title values" do
-    let(:cocina_doc) do
+    let(:cocina) do
       {
         "parallelValue" => [
           {
@@ -90,7 +90,7 @@ RSpec.describe CocinaDisplay::Titles::Title do
   end
 
   context "with a transliterated title value that has a valueLanguage with a script" do
-    let(:cocina_doc) do
+    let(:cocina) do
       {
         "parallelValue" => [
           {

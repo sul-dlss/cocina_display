@@ -6,13 +6,13 @@ module CocinaDisplay
       # Decodes a MARC country code if present and no value was present.
       # @return [String, nil]
       def to_s
-        cocina["value"] || decoded_value
+        value || decoded_value
       end
 
       # Is there an unencoded value (name) for this location?
       # @return [Boolean]
       def unencoded_value?
-        cocina["value"].present?
+        value.present?
       end
 
       # Decoded location name if the location is encoded with a MARC country code.
@@ -22,12 +22,6 @@ module CocinaDisplay
       end
 
       private
-
-      # A code, like a MARC country code, representing the location.
-      # @return [String, nil]
-      def code
-        cocina["code"]
-      end
 
       # Is this a decodable country code?
       # Excludes blank values and "xx" (unknown) and "vp" (various places).
@@ -40,7 +34,7 @@ module CocinaDisplay
       # @note MARC country codes also encode US and Canadian cities.
       # @return [Boolean]
       def marc_country?
-        cocina.dig("source", "code") == "marccountry"
+        source&.code == "marccountry"
       end
     end
   end

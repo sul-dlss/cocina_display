@@ -6,7 +6,7 @@ module CocinaDisplay
       # Access rights for the object, and the decisions they lead to for a requester.
       # @return [CocinaDisplay::ObjectAccess]
       def access
-        @access ||= CocinaDisplay::ObjectAccess.new(cocina_doc["access"])
+        @access ||= CocinaDisplay::ObjectAccess.new(cocina["access"])
       end
 
       # @deprecated Use {#access} and {ObjectAccess#view} instead.

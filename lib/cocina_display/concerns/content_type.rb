@@ -8,7 +8,7 @@ module CocinaDisplay
       # @example
       #  record.content_type #=> "image"
       def content_type
-        cocina_doc["type"]&.delete_prefix("https://cocina.sul.stanford.edu/models/")
+        cocina["type"]&.delete_prefix("https://cocina.sul.stanford.edu/models/")
       end
 
       # True if the object is a collection.

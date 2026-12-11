@@ -10,7 +10,7 @@ module CocinaDisplay
       # The link text for the URL access metadata.
       # @return [String, nil]
       def link_text
-        cocina["displayLabel"].presence
+        display_label
       end
     end
   end

@@ -3,7 +3,7 @@
 module CocinaDisplay
   # A resource related to the record. See https://github.com/sul-dlss/cocina-models/blob/main/lib/cocina/models/related_resource.rb
   # @note Related resources have no structural metadata.
-  class RelatedResource < JsonBackedRecord
+  class RelatedResource < Record
     include CocinaDisplay::Concerns::Accesses
     include CocinaDisplay::Concerns::Events
     include CocinaDisplay::Concerns::Contributors
@@ -25,15 +25,15 @@ module CocinaDisplay
 
     # Restructure the hash so that everything is under "description" key, since
     # it's all descriptive metadata. This makes most CocinaRecord methods work.
-    def initialize(cocina_doc)
-      @type = cocina_doc["type"]
-      super({"description" => cocina_doc.except("type")})
+    def initialize(cocina)
+      @type = cocina["type"]
+      super({"description" => cocina.except("type")})
     end
 
     # Label used to group the related resource for display.
     # @return [String]
     def label
-      cocina_doc.dig("description", "displayLabel").presence || type_label
+      cocina.dig("description", "displayLabel").presence || type_label
     end
 
     # String representation of the related resource.
@@ -47,7 +47,7 @@ module CocinaDisplay
     # If there are multiple URLs, uses the first.
     # @return [String, nil]
     def url
-      (urls.map(&:to_s) + identifiers.map(&:uri) + [purl_url]).compact.first
+      (urls.map(&:to_s) + identifiers.map(&:url) + [purl_url]).compact.first
     end
 
     # Is this a related resource with a URL?

@@ -3,7 +3,7 @@
 module CocinaDisplay
   module Contributors
     # A name associated with a contributor, potentially in multiple languages.
-    class Name
+    class Name < DescriptiveValue
       include Parallel
 
       # The name is represented by the main parallel value.

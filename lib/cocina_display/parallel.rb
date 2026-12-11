@@ -1,16 +1,6 @@
 module CocinaDisplay
   # A mixin for objects that can have ParallelValues as children.
   module Parallel
-    # The underlying Cocina hash.
-    # @return [Hash]
-    attr_reader :cocina
-
-    # Initialize a Parallel object with Cocina data.
-    # @param cocina [Hash]
-    def initialize(cocina)
-      @cocina = cocina
-    end
-
     # The type, which can be inherited from the main parallel value if absent.
     # @return [String, nil]
     def type
@@ -94,25 +84,7 @@ module CocinaDisplay
       vernacular_value.present?
     end
 
-    # The status of the object relative to others, if any (e.g., "primary").
-    # @return [String, nil]
-    def status
-      cocina["status"]
-    end
-
-    # Is this object marked as primary?
-    # @return [Boolean]
-    def primary?
-      status == "primary"
-    end
-
     private
-
-    # The display label set in Cocina
-    # @return [String, nil]
-    def display_label
-      cocina["displayLabel"].presence
-    end
 
     # The class to use for parallel values. Override in including classes.
     # @return [Class]

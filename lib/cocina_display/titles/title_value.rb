@@ -27,7 +27,7 @@ module CocinaDisplay
       # @return [String, nil]
       # @example "M. de Courville"
       def short_title
-        short_title_str.presence || cocina["value"]
+        short_title_str.presence || value
       end
 
       # The long form of the title, including subtitle, part name, etc.
@@ -35,14 +35,14 @@ module CocinaDisplay
       # @return [String, nil]
       # @example "M. de Courville : [estampe]"
       def full_title
-        full_title_str.presence || cocina["value"]
+        full_title_str.presence || value
       end
 
       # The long form of the title, without trailing punctuation.
       # @note This corresponds to the entire MARC 245 field.
       # @return [String, nil]
       def display_title
-        display_title_str.presence || cocina["value"]
+        display_title_str.presence || value
       end
 
       # A string value for sorting by title.

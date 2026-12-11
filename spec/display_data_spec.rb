@@ -58,8 +58,8 @@ RSpec.describe CocinaDisplay::DisplayData do
     end
   end
 
-  describe ".descriptive_values_from_strings" do
-    subject { described_class.descriptive_values_from_strings(strings, label: label) }
+  describe ".labelled_values_from_strings" do
+    subject { described_class.labelled_values_from_strings(strings, label: label) }
     let(:strings) { ["Some text", "Another text"] }
     let(:label) { "Some label" }
 

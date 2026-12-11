@@ -50,7 +50,7 @@ module CocinaDisplay
       # @note Type matching is case insensitive.
       # @return [Array<Identifier>]
       def identifiers(type: nil)
-        type.present? ? all_identifiers.filter { |id| id.type&.casecmp?(type) } : all_identifiers
+        type.present? ? all_identifiers.filter { |id| id.scheme&.casecmp?(type) } : all_identifiers
       end
 
       # Labelled display data for identifiers.

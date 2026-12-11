@@ -5,7 +5,7 @@ module CocinaDisplay
   module Forms
     # A form associated with part or all of a Cocina object.
     # Can be expressed as several {FormValue}s in different languages/scripts.
-    class Form
+    class Form < DescriptiveValue
       include Parallel
 
       attr_reader :delimiter
@@ -41,7 +41,7 @@ module CocinaDisplay
       # Uses a displayLabel if available, otherwise looks up via type.
       # @return [String]
       def label
-        cocina["displayLabel"].presence || type_label
+        display_label || type_label
       end
 
       private

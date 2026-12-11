@@ -2,8 +2,7 @@ module CocinaDisplay
   module Structural
     # Represents a set of files in a Cocina object.
     class FileSet
-      # Underlying hash parsed from Cocina JSON.
-      attr_reader :cocina
+      include JsonBacked
 
       # URL to Stacks environment that will serve this fileset.
       attr_reader :base_url
@@ -13,7 +12,7 @@ module CocinaDisplay
       # @param druid [String] DRUID (without "druid:" prefix) of the object this fileset belongs to
       # @param base_url [String] URL to Stacks environment that will serve this fileset
       def initialize(cocina, druid:, base_url: "https://stacks.stanford.edu")
-        @cocina = cocina
+        super(cocina)
         @base_url = base_url
         @druid = druid
       end

@@ -54,7 +54,13 @@ RSpec.describe CocinaDisplay::Dates::Date do
         }
       end
 
-      it { is_expected.to be_a CocinaDisplay::Dates::DateRange }
+      it { is_expected.to be_nil }
+    end
+
+    context "with a blank value" do
+      let(:cocina) { {"value" => "", "type" => "creation"} }
+
+      it { is_expected.to be_nil }
     end
   end
 
@@ -103,17 +109,17 @@ RSpec.describe CocinaDisplay::Dates::Date do
   describe "#encoding" do
     let(:cocina) { {"value" => "2023-01-01", "encoding" => {"code" => "iso8601"}} }
 
-    it "returns the cocina encoding attribute" do
-      expect(date.encoding).to eq("iso8601")
+    it "returns the cocina encoding" do
+      expect(date.encoding.code).to eq("iso8601")
     end
   end
 
-  describe "#encoding?" do
+  describe "#encoded?" do
     context "when encoding is present" do
       let(:cocina) { {"value" => "2023-01-01", "encoding" => {"code" => "iso8601"}} }
 
       it "returns true" do
-        expect(date.encoding?).to be true
+        expect(date.encoded?).to be true
       end
     end
 
@@ -121,7 +127,7 @@ RSpec.describe CocinaDisplay::Dates::Date do
       let(:cocina) { {"value" => "2023"} }
 
       it "returns false" do
-        expect(date.encoding?).to be false
+        expect(date.encoded?).to be false
       end
     end
   end

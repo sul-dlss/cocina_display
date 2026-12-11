@@ -1,7 +1,7 @@
 module CocinaDisplay
   module Notes
     # A note associated with a cocina record
-    class Note
+    class Note < DescriptiveValue
       include Parallel
 
       # Use the main parallel value to identify the type of note.

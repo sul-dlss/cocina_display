@@ -8,7 +8,7 @@ require "active_support/core_ext/integer/inflections"
 module CocinaDisplay
   module Dates
     # A date to be converted to a Date object.
-    class Date
+    class Date < DescriptiveValue
       include Comparable
 
       # List of values that we shouldn't even attempt to parse.
@@ -21,9 +21,14 @@ module CocinaDisplay
       # Construct a Date from parsed Cocina data.
       # @param cocina [Hash] Cocina date data
       # @return [CocinaDisplay::Date]
+      # @return [nil] if the data has no value
       def self.from_cocina(cocina)
         # Create a DateRange instead if structuredValue(s) are present
         return DateRange.from_cocina(cocina) if cocina["structuredValue"].present?
+        if cocina["value"].blank?
+          notifier&.notify("Missing date value.", context: {cocina: cocina})
+          return
+        end
 
         # If an encoding was declared, use it. Cocina validates this
         case cocina.dig("encoding", "code")
@@ -83,34 +88,28 @@ module CocinaDisplay
       # @param value [String] the date value to modify
       # @return [String]
       def self.normalize_to_edtf(value)
-        unless value
-          notifier&.notify("Invalid date value.", context: {value: value})
-          return
-        end
-
         sanitized = value.gsub(/^\[+/, "").gsub(/[.\]]+$/, "")
         sanitized = value.rjust(4, "0") if /^\d{3}$/.match?(value)
 
         sanitized
       end
 
-      attr_reader :cocina, :date
+      # Calculated date value inside the object.
+      attr_reader :date
+
+      # Allow setting the type manually via inheritance from a {DateRange}.
+      attr_writer :type
+
+      def initialize(cocina)
+        super
+        @date = self.class.parse_date(cocina["value"])
+      end
 
       # The type of this date, if any, such as "creation", "publication", etc.
       # @return [String, nil]
-      attr_accessor :type
-
-      # The encoding name of this date, if specified.
-      # @example "iso8601"
-      # @return [String, nil]
-      attr_accessor :encoding
-
-      def initialize(cocina)
-        @cocina = cocina
-        @date = self.class.parse_date(cocina["value"])
-        @type = cocina["type"] unless ["start", "end"].include?(cocina["type"])
-        @encoding = cocina.dig("encoding", "code")
-      end
+      # @note "start" and "end" mark range boundaries rather than types, so those
+      #   dates have no type of their own and inherit one from their {DateRange}.
+      def type = @type || (super unless start? || end?)
 
       # Compare this date to another {Date} or {DateRange} using its {sort_key}.
       # @note Also supports `date1.between?(date2, date3)` via {Comparable}.
@@ -119,17 +118,11 @@ module CocinaDisplay
         sort_key <=> other.sort_key if other.is_a?(Date) || other.is_a?(DateRange)
       end
 
-      # The text representation of the date, as stored in Cocina.
-      # @return [String]
-      def value
-        cocina["value"]
-      end
-
       # The string representation of the date for display.
       # Uses the raw value if the date was not encoded or couldn't be parsed.
       # @return [String]
       def to_s
-        if !parsed_date? || (!encoding? && value !~ /^-?\d+$/ && value !~ /^[\dXxu?-]{4}$/)
+        if !parsed_date? || (!encoded? && value !~ /^-?\d+$/ && value !~ /^[\dXxu?-]{4}$/)
           value.strip
         else
           qualified_value
@@ -139,31 +132,13 @@ module CocinaDisplay
       # Label used to group the date for display.
       # @return [String]
       def label
-        cocina["displayLabel"].presence || type_label
-      end
-
-      # The qualifier for this date, if any, such as "approximate", "inferred", etc.
-      # @return [String, nil]
-      def qualifier
-        cocina["qualifier"]
-      end
-
-      # Does this date have a qualifier? E.g. "approximate", "inferred", etc.
-      # @return [Boolean]
-      def qualified?
-        qualifier.present?
+        display_label || type_label
       end
 
       # Does this represent a known date?
       # @return [Boolean]
       def known?
         !date.is_a?(EDTF::Unknown)
-      end
-
-      # Was an encoding declared for this date?
-      # @return [Boolean]
-      def encoding?
-        encoding.present?
       end
 
       # Is this the start date in a range?
@@ -196,13 +171,6 @@ module CocinaDisplay
       # @return [Boolean]
       def questionable?
         qualifier == "questionable"
-      end
-
-      # Was the date marked as primary?
-      # @note In MODS XML, this corresponds to the +keyDate+ attribute.
-      # @return [Boolean]
-      def primary?
-        cocina["status"] == "primary"
       end
 
       # Is the value present and not a known unparsable value like "9999"?
@@ -542,10 +510,6 @@ module CocinaDisplay
     # Less strict W3CDTF-encoded date parser.
     class W3cdtfFormat < Date
       def self.normalize_to_edtf(value)
-        unless value
-          notifier&.notify("Invalid date value for W3CDTF encoding.", context: {value: value})
-          return
-        end
         super.gsub("-00", "")
       end
     end

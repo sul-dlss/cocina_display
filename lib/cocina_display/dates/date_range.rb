@@ -13,12 +13,11 @@ module CocinaDisplay
 
         # Create the individual dates; if no encoding/type declared give them
         # top-level encoding/type
-        dates = cocina["structuredValue"].map do |sv|
+        dates = cocina["structuredValue"].filter_map do |sv|
           sv["encoding"] ||= cocina["encoding"]
-          date = Date.from_cocina(sv)
-          date.type ||= cocina["type"]
-          date
+          Date.from_cocina(sv)
         end
+        dates.each { |date| date.type ||= cocina["type"] }
 
         # Ensure we have at least a start or a stop
         start = dates.find(&:start?)
@@ -37,7 +36,6 @@ module CocinaDisplay
         @cocina = cocina
         @start = start
         @stop = stop
-        @type = cocina["type"]
       end
 
       # The joined values of the start and stop dates.
@@ -64,8 +62,7 @@ module CocinaDisplay
 
       # The encoding value for the range.
       # Uses the start encoding, stop encoding, or top-level encoding in that order.
-      # @see CocinaDisplay::Date#encoding
-      # @return [String, nil]
+      # @return [CocinaDisplay::Encoding, nil]
       def encoding
         start&.encoding || stop&.encoding || super
       end

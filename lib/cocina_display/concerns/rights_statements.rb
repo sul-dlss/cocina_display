@@ -30,13 +30,13 @@ module CocinaDisplay
       # Copyright statement from Cocina access metadata.
       # @return [String, nil]
       def copyright
-        cocina_doc.dig("access", "copyright")
+        cocina.dig("access", "copyright")
       end
 
       # Use and reproduction statement from Cocina access metadata.
       # @return [String, nil]
       def use_and_reproduction
-        cocina_doc.dig("access", "useAndReproductionStatement")
+        cocina.dig("access", "useAndReproductionStatement")
       end
 
       # Description of the license
@@ -49,7 +49,7 @@ module CocinaDisplay
       # License URI
       # @return [String, nil]
       def license
-        cocina_doc.dig("access", "license")
+        cocina.dig("access", "license")
       end
     end
   end

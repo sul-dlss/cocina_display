@@ -47,11 +47,11 @@ module CocinaDisplay
       private
 
       # The Purl URL to combine with other access metadata
-      # @return [Array<DescriptiveValue>]
+      # @return [Array<LabelledValue>]
       def purls
         return [] unless purl_url.present?
 
-        CocinaDisplay::DisplayData.descriptive_values_from_strings([purl_url], label: I18n.t("cocina_display.field_label.purl"))
+        CocinaDisplay::DisplayData.labelled_values_from_strings([purl_url], label: I18n.t("cocina_display.field_label.purl"))
       end
     end
   end
