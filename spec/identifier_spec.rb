@@ -36,6 +36,34 @@ RSpec.describe CocinaDisplay::Identifier do
     it { is_expected.not_to be_doi }
   end
 
+  context "with parallel values" do
+    let(:cocina) do
+      {
+        "type" => "local",
+        "parallelValue" => [
+          {"value" => "zeng bu"},
+          {"value" => "增補", "valueLanguage" => {"code" => "chi"}}
+        ]
+      }
+    end
+
+    it "uses the main value for display" do
+      expect(subject.to_s).to eq("增補")
+    end
+
+    it "inherits the type from the parent" do
+      expect(subject.type).to eq("local")
+    end
+
+    it "has a label based on the type" do
+      expect(subject.label).to eq("Local identifier")
+    end
+
+    it "has all the values" do
+      expect(subject.parallel_values.map(&:to_s)).to eq(["zeng bu", "增補"])
+    end
+  end
+
   context "with a local identifier (with displayLabel)" do
     let(:cocina) do
       {

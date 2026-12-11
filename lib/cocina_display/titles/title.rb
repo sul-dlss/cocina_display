@@ -1,7 +1,9 @@
 module CocinaDisplay
   module Titles
     # A Title represented by one or more {TitleValue}s in various languages/scripts.
-    class Title < Parallel::Parallel
+    class Title
+      include Parallel
+
       # Part data for digital serials, coming from elsewhere in the Cocina.
       attr_reader :part_label, :part_numbers
 

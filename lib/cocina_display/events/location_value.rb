@@ -1,7 +1,7 @@
 module CocinaDisplay
   module Events
     # A location in a Cocina event in a single language/script.
-    class LocationValue < Parallel::ParallelValue
+    class LocationValue < ParallelValue
       # The name of the location.
       # Decodes a MARC country code if present and no value was present.
       # @return [String, nil]

@@ -1,7 +1,9 @@
 module CocinaDisplay
   module Notes
     # A note associated with a cocina record
-    class Note < Parallel::Parallel
+    class Note
+      include Parallel
+
       # Use the main parallel value to identify the type of note.
       delegate :abstract?, :general_note?, :preferred_citation?, :table_of_contents?, :part?, to: :main_value
 

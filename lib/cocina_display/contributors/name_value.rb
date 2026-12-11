@@ -3,7 +3,7 @@
 module CocinaDisplay
   module Contributors
     # A name associated with a contributor in a single language/script.
-    class NameValue < Parallel::ParallelValue
+    class NameValue < ParallelValue
       # The display string for the name, optionally including life dates.
       # @param with_date [Boolean] Include life dates, if present
       # @return [String]

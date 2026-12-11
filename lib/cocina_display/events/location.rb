@@ -2,7 +2,9 @@ module CocinaDisplay
   module Events
     # A location represented in a Cocina event, like a publication place.
     # Can be expressed as several {LocationValue}s in different languages/scripts.
-    class Location < Parallel::Parallel
+    class Location
+      include Parallel
+
       MARC_COUNTRIES_FILE_PATH = CocinaDisplay.root / "config" / "marc_countries.yml"
 
       # Common display methods reference the main location value. For parallel
