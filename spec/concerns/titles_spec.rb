@@ -233,6 +233,34 @@ RSpec.describe CocinaDisplay::CocinaRecord do
     end
   end
 
+  context "with an open parenthesis as nonsorting characters and no nonsorting character count" do
+    let(:titles) do
+      [
+        {
+          "structuredValue" => [
+            {"value" => "(", "type" => "nonsorting characters"},
+            {"value" => "Untitled map of the Stanford campus).", "type" => "main title"}
+          ]
+        }
+      ]
+    end
+
+    describe "#short_title" do
+      subject { described_class.new(cocina).short_title }
+      it { is_expected.to eq "(Untitled map of the Stanford campus)." }
+    end
+
+    describe "#display_title" do
+      subject { described_class.new(cocina).display_title }
+      it { is_expected.to eq "(Untitled map of the Stanford campus)" }
+    end
+
+    describe "#sort_title" do
+      subject { described_class.new(cocina).sort_title }
+      it { is_expected.to eq "Untitled map of the Stanford campus" }
+    end
+  end
+
   # druid:sw705fr7011
   context "with part number and nonsorting characters" do
     let(:titles) do
