@@ -31,7 +31,7 @@ RSpec.describe CocinaDisplay::Events::Event do
 
       it "removes the invalid date values" do
         expect(dates).to eq []
-        expect(notifier).not_to have_received(:notify).with("Invalid date value")
+        expect(notifier).to have_received(:notify).with("Missing date value.", context: {cocina: cocina["date"].first})
       end
     end
   end

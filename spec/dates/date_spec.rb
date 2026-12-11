@@ -54,7 +54,13 @@ RSpec.describe CocinaDisplay::Dates::Date do
         }
       end
 
-      it { is_expected.to be_a CocinaDisplay::Dates::DateRange }
+      it { is_expected.to be_nil }
+    end
+
+    context "with a blank value" do
+      let(:cocina) { {"value" => "", "type" => "creation"} }
+
+      it { is_expected.to be_nil }
     end
   end
 

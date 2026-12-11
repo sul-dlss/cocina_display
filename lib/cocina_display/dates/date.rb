@@ -21,9 +21,14 @@ module CocinaDisplay
       # Construct a Date from parsed Cocina data.
       # @param cocina [Hash] Cocina date data
       # @return [CocinaDisplay::Date]
+      # @return [nil] if the data has no value
       def self.from_cocina(cocina)
         # Create a DateRange instead if structuredValue(s) are present
         return DateRange.from_cocina(cocina) if cocina["structuredValue"].present?
+        if cocina["value"].blank?
+          notifier&.notify("Missing date value.", context: {cocina: cocina})
+          return
+        end
 
         # If an encoding was declared, use it. Cocina validates this
         case cocina.dig("encoding", "code")
@@ -83,11 +88,6 @@ module CocinaDisplay
       # @param value [String] the date value to modify
       # @return [String]
       def self.normalize_to_edtf(value)
-        unless value
-          notifier&.notify("Invalid date value.", context: {value: value})
-          return
-        end
-
         sanitized = value.gsub(/^\[+/, "").gsub(/[.\]]+$/, "")
         sanitized = value.rjust(4, "0") if /^\d{3}$/.match?(value)
 
@@ -510,10 +510,6 @@ module CocinaDisplay
     # Less strict W3CDTF-encoded date parser.
     class W3cdtfFormat < Date
       def self.normalize_to_edtf(value)
-        unless value
-          notifier&.notify("Invalid date value for W3CDTF encoding.", context: {value: value})
-          return
-        end
         super.gsub("-00", "")
       end
     end

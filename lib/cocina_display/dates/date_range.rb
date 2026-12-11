@@ -13,12 +13,11 @@ module CocinaDisplay
 
         # Create the individual dates; if no encoding/type declared give them
         # top-level encoding/type
-        dates = cocina["structuredValue"].map do |sv|
+        dates = cocina["structuredValue"].filter_map do |sv|
           sv["encoding"] ||= cocina["encoding"]
-          date = Date.from_cocina(sv)
-          date.type ||= cocina["type"]
-          date
+          Date.from_cocina(sv)
         end
+        dates.each { |date| date.type ||= cocina["type"] }
 
         # Ensure we have at least a start or a stop
         start = dates.find(&:start?)

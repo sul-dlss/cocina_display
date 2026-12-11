@@ -52,6 +52,23 @@ RSpec.describe CocinaDisplay::Dates::DateRange do
         expect(date_range.stop.type).to eq("publication")
       end
     end
+
+    context "with a blank end value" do
+      let(:cocina) do
+        {
+          "structuredValue" => [
+            {"value" => "1900", "type" => "start"},
+            {"value" => "", "type" => "end"}
+          ]
+        }
+      end
+
+      it "treats the range as open-ended" do
+        expect(date_range.stop).to be_nil
+        expect(date_range.to_s).to eq("1900 -")
+        expect(date_range.base_value).to eq("1900-")
+      end
+    end
   end
 
   describe "#sort_key" do
