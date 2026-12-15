@@ -172,6 +172,19 @@ find /stacks -name cocina.json | head -10000 |
   xargs jq '.description.subject[] | select(.source.uri=="http://id.loc.gov/authorities/subjects/") | select(.value != null) | select(.value | contains("--")) | .value'
 ```
 
+### Comparing output before and after a Cocina migration
+
+When Cocina data or the cocina-models schema changes (e.g. attributes are removed or renamed), `script/compare_output.rb` shows how the output of this gem would change. It takes two JSONL files (optionally zstd compressed, which requires the `zstd` command on your `PATH`) with one Cocina record per line, in the same order, such as the files produced by dor-services-app's `bin/export-migrated-cocina`:
+
+```shell
+bundle exec ruby script/compare_output.rb cocina-original-my-migrator-production-2026-12-10.jsonl.zst \
+  cocina-migrated-my-migrator-production-2026-12-10.jsonl.zst -p 8 --output changes.jsonl
+```
+
+Each pair of records is loaded into a `CocinaRecord`, and the public methods defined by this gem that take no required, splat, or double-splat arguments are called on both, plus some keyword argument variants that consumers use (such as `with_date: true`). Aliases are skipped, as are the methods listed in `EXCLUDED_METHODS` at the top of the script: `cocina` (the raw Cocina), `path` and `member_enumeration` (not display output), and `release_metadata` and the `released_to*` methods. If a method raises an error, its error class and message are compared instead, so a method that fails the same way for both records counts as unchanged. The script reports how many records changed for each method, with examples. To get every change, use `--output` for a JSONL file or `--csv` for a CSV file to open in a spreadsheet. Both have one entry per changed method per record, with `druid`, `field`, `original` and `migrated` values. In the CSV, values that aren't strings (such as lists of values) are written as JSON. Use `--list-fields` to see the methods compared and `--fields` to compare only some of them.
+
+An empty result means the migration doesn't change the output of any compared method. Release information is not compared, so check it separately if the migration touches release data. Changes may be intended (the migration fixed the data) or may mean the gem needs updating to read the new data. In the latter case, update the gem and rerun the comparison on the same files: the updated gem should produce the same output for both, since public Cocina for objects that haven't been republished will still have the original form.
+
 ### Logging of errors
 
 You may create a custom error handler by implementing the `Honeybadger` interface (or just using Honeybadger) and assigning it to the `CocinaRecord.notifier`.
