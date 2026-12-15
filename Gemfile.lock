@@ -153,7 +153,7 @@ GEM
     zeitwerk (2.8.3)
 
 PLATFORMS
-  arm64-darwin-23
+  arm64-darwin
   ruby
   x86_64-linux
 
