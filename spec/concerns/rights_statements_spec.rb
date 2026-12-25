@@ -95,4 +95,21 @@ RSpec.describe CocinaDisplay::CocinaRecord do
       )
     end
   end
+
+  describe "#access_restriction_display_data" do
+    let(:cocina_access) do
+      {
+        "restrictionOnAccess" => "Available to Stanford researchers only."
+      }
+    end
+
+    it "returns the restrictions on access" do
+      expect(record.access_restriction_display_data).to contain_exactly(
+        be_a(CocinaDisplay::DisplayData).and(have_attributes(
+          values: ["Available to Stanford researchers only."],
+          label: "Access restriction"
+        ))
+      )
+    end
+  end
 end
